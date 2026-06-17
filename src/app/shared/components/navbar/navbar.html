@@ -1,0 +1,32 @@
+<nav class="nav">
+  <a class="nav__brand" href="#home" (click)="closeMenu()">
+    <span class="nav__brand-bracket">&lt;</span>
+    Carlos
+    <span class="nav__brand-bracket">/&gt;</span>
+  </a>
+
+  <ul class="nav__menu" [class.is-open]="menuOpen()" id="primary-menu">
+    @for (link of links; track link.href) {
+      <li>
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      </li>
+    }
+    <li class="nav__menu-cta">
+      <a href="#contact" class="nav__contact" (click)="closeMenu()">
+        <img src="assets/icons/contact2.svg" alt="" width="20" height="20" />
+        Hablemos
+      </a>
+    </li>
+  </ul>
+
+  <button
+    class="nav__toggle"
+    type="button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="primary-menu"
+    aria-label="Abrir menú"
+  >
+    <img src="assets/icons/Menu2.svg" alt="" width="26" height="26" />
+  </button>
+</nav>
