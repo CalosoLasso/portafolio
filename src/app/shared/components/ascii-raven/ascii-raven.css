@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+
+.raven {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.18));
+}
+
+/* Halo neón difuso detrás del cuervo */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 55% 50% at 45% 45%,
+    rgba(0, 240, 255, 0.12),
+    rgba(255, 46, 136, 0.05) 55%,
+    transparent 75%
+  );
+  pointer-events: none;
+}

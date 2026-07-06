@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  pointer-events: none;
+}
+
+.raven-mini {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.25));
+}

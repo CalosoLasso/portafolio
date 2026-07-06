@@ -12,13 +12,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 14px 12px 22px;
-  background: rgba(10, 12, 18, 0.55);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  padding: 12px 18px 12px 22px;
+  background: rgba(3, 4, 12, 0.7);
+  border: 1px solid var(--border-strong);
+  clip-path: polygon(
+    16px 0, 100% 0, 100% calc(100% - 16px),
+    calc(100% - 16px) 100%, 0 100%, 0 16px
+  );
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.08), inset 0 0 20px rgba(0, 240, 255, 0.03);
 }
 
 .nav__brand {
@@ -29,12 +32,15 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  text-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
 }
 
 .nav__brand-bracket {
-  color: var(--accent-bright);
+  color: var(--neon-magenta);
   font-family: var(--font-mono);
   font-weight: 500;
+  text-shadow: 0 0 12px var(--magenta-glow);
+  animation: neonFlicker 8s infinite;
 }
 
 .nav__menu {
@@ -45,53 +51,82 @@
 }
 
 .nav__menu > li > a {
+  position: relative;
   display: inline-block;
   padding: 8px 14px;
-  border-radius: 999px;
+  font-family: var(--font-mono);
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  transition: color 0.2s ease, background 0.2s ease;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+/* Subrayado neón que crece al pasar el cursor */
+.nav__menu > li > a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 0;
+  height: 1px;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
 }
 
 .nav__menu > li > a:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav__menu > li > a:hover::after {
+  width: calc(100% - 24px);
 }
 
 .nav__contact {
   display: inline-flex !important;
   align-items: center;
   gap: 8px;
-  padding: 9px 18px !important;
+  padding: 9px 20px !important;
   margin-left: 6px;
-  color: #fff !important;
+  color: #021013 !important;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
-  box-shadow: 0 6px 20px var(--accent-glow);
+  text-transform: uppercase;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, var(--neon-cyan), #4dd8ff);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: 0 0 18px var(--accent-glow);
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.nav__contact::after {
+  display: none;
 }
 
 .nav__contact:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 26px var(--accent-glow);
+  box-shadow: 0 0 28px var(--accent-glow), 0 0 10px var(--magenta-glow);
+  text-shadow: none !important;
 }
 
 .nav__contact img {
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
 }
 
 .nav__toggle {
   display: none;
   background: transparent;
-  border: none;
+  border: 1px solid var(--border);
   cursor: pointer;
   padding: 4px;
-  border-radius: 10px;
 }
 
 .nav__toggle:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(0, 240, 255, 0.08);
+  border-color: var(--border-strong);
 }
 
 /* ===== Responsive ===== */
@@ -109,12 +144,15 @@
     align-items: stretch;
     gap: 4px;
     padding: 14px;
-    background: rgba(10, 12, 18, 0.92);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    background: rgba(3, 4, 12, 0.94);
+    border: 1px solid var(--border-strong);
+    clip-path: polygon(
+      16px 0, 100% 0, 100% calc(100% - 16px),
+      calc(100% - 16px) 100%, 0 100%, 0 16px
+    );
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.1);
 
     opacity: 0;
     visibility: hidden;

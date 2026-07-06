@@ -1,26 +1,40 @@
 <main class="page">
   <!-- ===== Hero ===== -->
   <section id="home" class="hero">
-    <div class="hero__card glass-card">
-      <span class="hero__badge" appReveal>
-        <span class="hero__badge-dot"></span>
-        Disponible para nuevos proyectos
-      </span>
+    <div class="hero__grid">
+      <div class="hero__content">
+        <span class="hero__badge" appReveal>
+          <span class="hero__badge-dot"></span>
+          <span class="hero__badge-text">SYS.STATUS // disponible_para_proyectos</span>
+        </span>
 
-      <h1 class="hero__title" [appReveal]="80">Hola, soy <span class="hero__name">Carlos</span></h1>
+        <h1 class="hero__title" [appReveal]="80">
+          Hola, soy
+          <span class="hero__name glitch" data-text="Carlos">Carlos</span>
+        </h1>
 
-      <p class="hero__subtitle" [appReveal]="160">
-        Desarrollador web apasionado por crear
-        <span class="hero__highlight">experiencias digitales únicas</span>, con código limpio y
-        diseño cuidado.
-      </p>
+        <p class="hero__subtitle" [appReveal]="160">
+          <span class="hero__prompt">&gt;_</span> Desarrollador web apasionado por crear
+          <span class="hero__highlight">experiencias digitales únicas</span>, con código limpio y
+          diseño cuidado.<span class="hero__cursor" aria-hidden="true">▌</span>
+        </p>
 
-      <div class="hero__actions" [appReveal]="240">
-        <a href="#projects" class="btn btn--primary">Ver mis proyectos</a>
-        <a href="#contact" class="btn btn--ghost">
-          <img src="assets/icons/contact2.svg" alt="" width="20" height="20" />
-          Contáctame
-        </a>
+        <div class="hero__actions" [appReveal]="240">
+          <a href="#projects" class="btn btn--primary">
+            <span class="btn__label">Ver mis proyectos</span>
+          </a>
+          <a href="#contact" class="btn btn--ghost">
+            <img src="assets/icons/contact2.svg" alt="" width="20" height="20" />
+            <span class="btn__label">Contáctame</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__raven" [appReveal]="200">
+        <app-ascii-raven />
+        <p class="hero__raven-caption" aria-hidden="true">
+          [ RAVEN.SYS v2.6 ] · <span class="hero__raven-blink">●</span> señal estable
+        </p>
       </div>
     </div>
 
@@ -32,49 +46,58 @@
   <!-- ===== Proyectos ===== -->
   <section id="projects" class="section">
     <header class="section__head" appReveal>
-      <p class="section__eyebrow">// Portafolio</p>
-      <h2 class="section__title">Proyectos Destacados</h2>
+      <p class="section__eyebrow">// PORTAFOLIO.EXE</p>
+      <h2 class="section__title glitch" data-text="Proyectos Destacados">Proyectos Destacados</h2>
       <p class="section__lead">Una selección de trabajos recientes en los que he participado.</p>
     </header>
 
     <div class="projects">
       @for (project of projects; track project.title; let i = $index) {
-        <article class="card project" [class.project--reverse]="i % 2 === 1" [appReveal]="i * 100">
-          <div class="card__glow"></div>
+        <div class="project__slot" [appReveal]="i * 100">
+          @if (i === 0) {
+            <app-ascii-raven-mini class="project__pet" aria-hidden="true" />
+          }
+          <article class="card project" [class.project--reverse]="i % 2 === 1">
+            <span class="card__corner card__corner--tl" aria-hidden="true"></span>
+            <span class="card__corner card__corner--br" aria-hidden="true"></span>
+            <div class="card__glow"></div>
+            <div class="card__scanline" aria-hidden="true"></div>
 
-          <div class="project__media">
-            <img
-              [src]="project.image"
-              [alt]="'Captura del proyecto ' + project.title"
-              class="project__img"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="project__body">
-            <div class="card__top">
+            <div class="project__media">
               <img
-                src="assets/icons/Keyboard2.svg"
-                alt=""
-                class="card__icon"
-                width="40"
-                height="40"
+                [src]="project.image"
+                [alt]="'Captura del proyecto ' + project.title"
+                class="project__img"
+                loading="lazy"
               />
-              <span class="card__index">0{{ i + 1 }}</span>
+              <span class="project__media-tag" aria-hidden="true">CAM_0{{ i + 1 }} ▸ REC</span>
             </div>
-            <h3 class="card__title">{{ project.title }}</h3>
-            <p class="card__desc">{{ project.description }}</p>
-            <ul class="card__tags">
-              @for (tag of project.tags; track tag) {
-                <li>{{ tag }}</li>
-              }
-            </ul>
-            <a [href]="project.link" class="card__link" target="_blank" rel="noopener noreferrer">
-              Ver más
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
+
+            <div class="project__body">
+              <div class="card__top">
+                <img
+                  src="assets/icons/Keyboard2.svg"
+                  alt=""
+                  class="card__icon"
+                  width="40"
+                  height="40"
+                />
+                <span class="card__index">[0{{ i + 1 }}]</span>
+              </div>
+              <h3 class="card__title">{{ project.title }}</h3>
+              <p class="card__desc">{{ project.description }}</p>
+              <ul class="card__tags">
+                @for (tag of project.tags; track tag) {
+                  <li>{{ tag }}</li>
+                }
+              </ul>
+              <a [href]="project.link" class="card__link" target="_blank" rel="noopener noreferrer">
+                ACCEDER
+                <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+        </div>
       }
     </div>
   </section>
@@ -82,8 +105,11 @@
   <!-- ===== Sobre mí ===== -->
   <section id="about" class="section">
     <div class="about glass-card">
+      <span class="card__corner card__corner--tl" aria-hidden="true"></span>
+      <span class="card__corner card__corner--br" aria-hidden="true"></span>
+
       <div class="about__intro" appReveal>
-        <p class="section__eyebrow">// Sobre mí</p>
+        <p class="section__eyebrow">// SOBRE_MI.LOG</p>
         <h2 class="section__title">Construyo el futuro, una línea a la vez</h2>
         <p class="about__text">
           Me especializo en construir aplicaciones web modernas, rápidas y accesibles. Disfruto
@@ -106,15 +132,23 @@
   <!-- ===== Contacto ===== -->
   <section id="contact" class="section">
     <div class="contact card" appReveal>
+      <span class="card__corner card__corner--tl" aria-hidden="true"></span>
+      <span class="card__corner card__corner--br" aria-hidden="true"></span>
       <div class="card__glow"></div>
       <img src="assets/icons/Mail.svg" alt="" class="contact__icon" width="56" height="56" />
-      <h2 class="section__title">¿Trabajamos juntos?</h2>
+      <p class="section__eyebrow">// TRANSMISION_ENTRANTE</p>
+      <h2 class="section__title glitch" data-text="¿Trabajamos juntos?">¿Trabajamos juntos?</h2>
       <p class="section__lead">Cuéntame sobre tu proyecto y construyamos algo increíble.</p>
-      <a href="mailto:daniel16worr@gmail.com" class="btn btn--primary">Enviar un mensaje</a>
+      <a href="mailto:daniel16worr@gmail.com" class="btn btn--primary">
+        <span class="btn__label">Enviar un mensaje</span>
+      </a>
     </div>
   </section>
 
   <footer class="footer">
-    <p>© 2026 Carlos · Hecho con <span class="footer__accent">Angular</span></p>
+    <p>
+      <span class="footer__mono">[EOF]</span> © 2026 Carlos · Hecho con
+      <span class="footer__accent">Angular</span>
+    </p>
   </footer>
 </main>

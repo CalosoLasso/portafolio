@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { Reveal } from '../../shared/directives/reveal';
+import { AsciiRaven } from '../../shared/components/ascii-raven/ascii-raven';
+import { AsciiRavenMini } from '../../shared/components/ascii-raven-mini/ascii-raven-mini';
 
 interface Project {
   title: string;
@@ -17,7 +19,7 @@ interface Technology {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [Reveal],
+  imports: [Reveal, AsciiRaven, AsciiRavenMini],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

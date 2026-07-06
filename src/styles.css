@@ -1,33 +1,45 @@
-/* ===== Tema global · Portafolio de Carlos ===== */
+/* ===== Tema global · Portafolio de Carlos · CYBERPUNK ===== */
 
 :root {
-  /* Paleta oscura */
-  --bg: #05060a;
-  --bg-soft: #0a0c12;
-  --card: #0c0e14;
-  --card-hover: #11141d;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Paleta cyberpunk */
+  --bg: #030309;
+  --bg-soft: #070812;
+  --card: rgba(8, 10, 20, 0.85);
+  --card-hover: rgba(12, 16, 30, 0.9);
+  --border: rgba(0, 240, 255, 0.14);
+  --border-strong: rgba(0, 240, 255, 0.35);
 
   /* Texto */
-  --text: #f4f6fb;
-  --text-muted: #9aa3b2;
-  --text-dim: #5f6776;
+  --text: #e8faff;
+  --text-muted: #8aa3b8;
+  --text-dim: #4d6070;
 
-  /* Acento (tomado de los SVG) */
-  --accent: #536dfe;
-  --accent-bright: #7c8dff;
-  --accent-glow: rgba(83, 109, 254, 0.45);
+  /* Neones */
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff2e88;
+  --neon-purple: #a855f7;
+  --neon-yellow: #f5e942;
+  --neon-green: #39ff8e;
+
+  --accent: var(--neon-cyan);
+  --accent-bright: #6ff7ff;
+  --accent-glow: rgba(0, 240, 255, 0.4);
+  --magenta-glow: rgba(255, 46, 136, 0.4);
 
   /* Tipografía */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Layout */
+  /* Layout: esquinas cortadas, nada de bordes redondos suaves */
   --maxw: 1120px;
-  --radius: 18px;
-  --radius-sm: 12px;
+  --radius: 4px;
+  --radius-sm: 2px;
+  --cut: 18px;
+  --clip-card: polygon(
+    var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)
+  );
 }
 
 *,
@@ -54,16 +66,40 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Resplandor sutil de fondo detrás del canvas */
+/* Neblina neón de fondo: cian arriba, magenta abajo */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -3;
   background:
-    radial-gradient(900px 600px at 80% -10%, rgba(83, 109, 254, 0.16), transparent 60%),
-    radial-gradient(700px 500px at 0% 100%, rgba(124, 141, 255, 0.10), transparent 55%);
+    radial-gradient(900px 600px at 85% -10%, rgba(0, 240, 255, 0.13), transparent 60%),
+    radial-gradient(700px 500px at 0% 105%, rgba(255, 46, 136, 0.12), transparent 55%),
+    radial-gradient(500px 400px at 50% 50%, rgba(168, 85, 247, 0.06), transparent 60%);
   pointer-events: none;
+}
+
+/* Scanlines CRT sobre toda la página */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 240, 255, 0.022) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  mix-blend-mode: overlay;
+  animation: scanDrift 12s linear infinite;
+}
+
+@keyframes scanDrift {
+  from { background-position: 0 0; }
+  to { background-position: 0 60px; }
 }
 
 a {
@@ -73,25 +109,52 @@ a {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--neon-magenta);
+  color: #0a0010;
 }
 
-/* Scrollbar */
+/* Scrollbar neón */
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: #1a1e2a;
-  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.4), rgba(255, 46, 136, 0.4));
+  border-radius: 0;
   border: 2px solid var(--bg);
 }
-::-webkit-scrollbar-thumb:hover { background: #262b3a; }
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-magenta));
+}
+
+/* ===== Utilidades cyberpunk compartidas ===== */
+
+/* Parpadeo tipo letrero de neón defectuoso */
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 1; }
+  42% { opacity: 0.6; }
+  43% { opacity: 1; }
+  45% { opacity: 0.3; }
+  46% { opacity: 1; }
+  81% { opacity: 1; }
+  82% { opacity: 0.7; }
+  83% { opacity: 1; }
+}
+
+/* Glitch de desplazamiento RGB para textos con data-text */
+@keyframes glitchShift {
+  0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  87% { clip-path: inset(15% 0 60% 0); transform: translate(-4px, 2px); }
+  89% { clip-path: inset(60% 0 12% 0); transform: translate(4px, -2px); }
+  91% { clip-path: inset(35% 0 40% 0); transform: translate(-3px, 0); }
+  93% { clip-path: inset(80% 0 5% 0); transform: translate(3px, 1px); }
+  95% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

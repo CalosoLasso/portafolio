@@ -12,6 +12,7 @@ interface CodeLine {
   x: number;
   y: number;
   speed: number;
+  hue: 'cyan' | 'magenta';
 }
 
 /**
@@ -66,6 +67,7 @@ export class CodeRain implements OnDestroy {
     '@Component({})',
     'this.value = 0;',
     'JSON.parse(res);',
+    'try { risky(); } catch (e) {}',
   ];
 
   constructor() {
@@ -117,6 +119,7 @@ export class CodeRain implements OnDestroy {
       x: (i + 0.5) * (this.width / count) - 60,
       y: Math.random() * -this.height,
       speed: 0.5 + Math.random() * 1.1,
+      hue: Math.random() < 0.75 ? ('cyan' as const) : ('magenta' as const),
     }));
   }
 
@@ -125,25 +128,28 @@ export class CodeRain implements OnDestroy {
     line.y = -this.lineGap - Math.random() * this.height * 0.4;
     line.x = Math.random() * (this.width - 120);
     line.speed = 0.5 + Math.random() * 1.1;
+    line.hue = Math.random() < 0.75 ? 'cyan' : 'magenta';
   }
 
   private loop = (): void => {
     const { ctx, width, height } = this;
 
     // Estela: rectángulo semitransparente para difuminar lo anterior
-    ctx.fillStyle = 'rgba(5, 6, 10, 0.12)';
+    ctx.fillStyle = 'rgba(3, 3, 9, 0.12)';
     ctx.fillRect(0, 0, width, height);
 
     for (const line of this.lines) {
+      const cyan = line.hue === 'cyan';
+
       // Línea brillante (la "cabeza")
-      ctx.fillStyle = '#cfd6ff';
-      ctx.shadowColor = 'rgba(124, 141, 255, 0.9)';
+      ctx.fillStyle = cyan ? '#bffcff' : '#ffc2de';
+      ctx.shadowColor = cyan ? 'rgba(0, 240, 255, 0.9)' : 'rgba(255, 46, 136, 0.9)';
       ctx.shadowBlur = 10;
       ctx.fillText(line.text, line.x, line.y);
 
-      // Eco tenue índigo justo encima, como estela
+      // Eco tenue neón justo encima, como estela
       ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(83, 109, 254, 0.4)';
+      ctx.fillStyle = cyan ? 'rgba(0, 240, 255, 0.35)' : 'rgba(255, 46, 136, 0.35)';
       ctx.fillText(line.text, line.x, line.y - this.lineGap);
 
       line.y += line.speed;
@@ -158,7 +164,7 @@ export class CodeRain implements OnDestroy {
   private drawStatic(): void {
     const { ctx } = this;
     ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(83, 109, 254, 0.35)';
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.3)';
     for (const line of this.lines) {
       ctx.fillText(line.text, line.x, Math.random() * this.height);
     }
